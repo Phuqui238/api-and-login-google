@@ -1,0 +1,20 @@
+<mat-toolbar color="primary" class="app-toolbar">
+  <!-- Nút Login -->
+  <button mat-button (click)="navigateToLogin()">
+    <mat-icon>login</mat-icon>
+    <span>Login</span>
+  </button>
+
+  <!-- Spacer đẩy các nút bên phải -->
+  <span class="spacer"></span>
+
+  <!-- Nút Home -->
+  <button mat-icon-button (click)="navigateToHome()">
+    <mat-icon>home</mat-icon>
+  </button>
+
+  <!-- Nút Share -->
+  <button mat-icon-button>
+    <mat-icon>share</mat-icon>
+  </button>
+</mat-toolbar>
