@@ -1,11 +1,22 @@
-
-
 .center-buttons {
   display: flex;
+  flex-direction: column; /* Xếp theo chiều dọc */
   justify-content: center;
   align-items: center;
   height: calc(100vh - 64px);
   gap: 20px;
+
+  img {
+    max-width: 200px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .button-group {
+    display: flex;
+    gap: 20px;
+  }
 
   .login-btn, .logout-btn {
     display: flex;

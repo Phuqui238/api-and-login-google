@@ -1,51 +1,74 @@
-<div class="detail-container">
+<!--<div class="detail-container">-->
 
-  @if (isLoadingCharacterDetail$ | async) {
-    <div class="loading-container">
-      <mat-spinner diameter="80"></mat-spinner>
-    </div>
-  } @else {
-    @if (characterDetail$ | async; as character) {
-      @if (character) {
-        <mat-card class="character-detail-card" appearance="outlined">
+<!--  @if (isLoadingCharacterDetail$ | async) {-->
+<!--    <div class="loading-container">-->
+<!--      <mat-spinner diameter="80"></mat-spinner>-->
+<!--    </div>-->
+<!--  } @else {-->
+<!--    @if (characterDetail$ | async; as character) {-->
+<!--      @if (character) {-->
+<!--        <mat-card class="character-detail-card" appearance="outlined">-->
 
-          <div class="header-name">
-            <h1>{{ character.name }}</h1>
-            <div class="status-badge">{{ character.status }}</div>
-          </div>
+<!--          <div class="header-name">-->
+<!--            <h1>{{ character.name }}</h1>-->
+<!--            <div class="status-badge">{{ character.status }}</div>-->
+<!--          </div>-->
 
-          <mat-card-content class="character-info">
-            <p><strong>Job:</strong> {{ character.job }}</p>
-            <p><strong>Age:</strong> {{ character.age }}</p>
-            <p><strong>Size:</strong> {{ character.size }}</p>
-            <p><strong>Bounty:</strong> {{ character.bounty }} Berries</p>
-          </mat-card-content>
+<!--          <mat-card-content class="character-info">-->
+<!--            <p><strong>Job:</strong> {{ character.job }}</p>-->
+<!--            <p><strong>Age:</strong> {{ character.age }}</p>-->
+<!--            <p><strong>Size:</strong> {{ character.size }}</p>-->
+<!--            <p><strong>Bounty:</strong> {{ character.bounty }} Berries</p>-->
+<!--          </mat-card-content>-->
 
-          @if (character.fruit) {
-            <mat-card-content class="fruit-info">
-              <h3>🍎 {{ character.fruit.name }}</h3>
-              <p><strong>Type:</strong> {{ character.fruit.type }}</p>
-              <p class="fruit-desc">{{ character.fruit.description }}</p>
-              <p><strong>Roman Name:</strong> {{ character.fruit.roman_name }}</p>
-              <img [src]="character.fruit.filename" [alt]="character.fruit.name">
-            </mat-card-content>
-          }
+<!--          @if (character.fruit) {-->
+<!--            <mat-card-content class="fruit-info">-->
+<!--              <h3>🍎 {{ character.fruit.name }}</h3>-->
+<!--              <p><strong>Type:</strong> {{ character.fruit.type }}</p>-->
+<!--              <p class="fruit-desc">{{ character.fruit.description }}</p>-->
+<!--              <p><strong>Roman Name:</strong> {{ character.fruit.roman_name }}</p>-->
+<!--              <img [src]="character.fruit.filename" [alt]="character.fruit.name">-->
+<!--            </mat-card-content>-->
+<!--          }-->
 
-          @if (character.crew) {
-            <mat-card-content class="crew-info">
-              <h3>🏴‍☠️ {{ character.crew.name }}</h3>
-              <p><strong>Status:</strong> {{ character.crew.status }}</p>
-              <p><strong>Members:</strong> {{ character.crew.number }}</p>
-              <p><strong>Roman Name:</strong> {{ character.crew.roman_name }}</p>
-              <p><strong>Total Prime:</strong> {{ character.crew.total_prime }}</p>
-              @if (character.crew.is_yonko) {
-                <p class="yonko-badge">🌟 Yonko</p>
-              }
-            </mat-card-content>
-          }
+<!--          @if (character.crew) {-->
+<!--            <mat-card-content class="crew-info">-->
+<!--              <h3>🏴‍☠️ {{ character.crew.name }}</h3>-->
+<!--              <p><strong>Status:</strong> {{ character.crew.status }}</p>-->
+<!--              <p><strong>Members:</strong> {{ character.crew.number }}</p>-->
+<!--              <p><strong>Roman Name:</strong> {{ character.crew.roman_name }}</p>-->
+<!--              <p><strong>Total Prime:</strong> {{ character.crew.total_prime }}</p>-->
+<!--              @if (character.crew.is_yonko) {-->
+<!--                <p class="yonko-badge">🌟 Yonko</p>-->
+<!--              }-->
+<!--            </mat-card-content>-->
+<!--          }-->
 
-        </mat-card>
-      }
-    }
-  }
-</div>
+<!--        </mat-card>-->
+<!--      }-->
+<!--    }-->
+<!--  }-->
+<!--</div>-->
+
+
+@if (productDetail$|async; as productDetail$) {
+
+<mat-card class="example-card" appearance="outlined">
+  <mat-card-header>
+    <div mat-card-avatar class="example-header-image"></div>
+    <mat-card-title>{{productDetail$.id}}</mat-card-title>
+    <mat-card-subtitle>{{productDetail$.name}}</mat-card-subtitle>
+  </mat-card-header>
+  <img mat-card-image src="{{productDetail$.image}}" alt="Photo of a Shiba Inu">
+  <mat-card-content>
+    <p>
+      {{productDetail$.description}}
+    </p>
+  </mat-card-content>
+  <mat-card-actions>
+    <button mat-button>LIKE</button>
+    <button mat-button>SHARE</button>
+  </mat-card-actions>
+</mat-card>
+
+}

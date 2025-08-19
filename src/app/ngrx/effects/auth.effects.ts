@@ -2,8 +2,9 @@ import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {inject} from '@angular/core';
 import {AuthService} from '../../services/auth/auth.service';
 import * as AuthActions from '../actions/auth.actions';
-import {catchError, from, map, of, switchMap} from 'rxjs';
+import {catchError, from, map, of, switchMap, tap} from 'rxjs';
 import {idToken} from '@angular/fire/auth';
+import {Router} from '@angular/router';
 
 
 export const authEffects = createEffect(
@@ -41,3 +42,17 @@ export const logoutEffects = createEffect(
   },
   { functional: true }
 );
+
+
+export const loginRedirectEffect = createEffect(
+  (actions$ = inject(Actions), router = inject(Router)) => {
+    return actions$.pipe(
+      ofType(AuthActions.loginSuccess),
+      tap(() => {
+        router.navigate(['/home']);
+      })
+    );
+  },
+  { functional: true, dispatch: false }
+);
+

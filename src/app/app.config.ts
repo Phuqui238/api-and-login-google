@@ -10,6 +10,8 @@ import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import {Auth, getAuth, provideAuth} from '@angular/fire/auth';
 import {authReducer} from './ngrx/reducer/auth.reducer';
 import * as authEffects from './ngrx/effects/auth.effects';
+import {productReducer} from './ngrx/reducer/product.reducer';
+import * as productEffects from './ngrx/effects/product.effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -18,12 +20,17 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     provideStore({
       character: characterReducer,
-      auth: authReducer
+      auth: authReducer,
+      product: productReducer
     }),
     provideEffects(
       characterEffects,
-      authEffects
+      authEffects,
+      productEffects
+
     ),
+
+
     provideFirebaseApp(() => initializeApp(
       {
         projectId: "bt-ve-nha-buoi-11",

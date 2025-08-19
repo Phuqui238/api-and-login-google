@@ -9,14 +9,14 @@ import * as AuthActions from '../../ngrx/actions/auth.actions';
 import {Store} from '@ngrx/store';
 import {AuthState} from '../../ngrx/state/auth.state';
 import {Observable, Subscription} from 'rxjs';
+import {MatCardImage} from '@angular/material/card';
 
 @Component({
   selector: 'app-login',
   imports: [
     MatIcon,
-    MatIconButton,
-    MatToolbar,
     MatButton,
+    MatCardImage,
 
   ],
   templateUrl: './login.component.html',
@@ -49,7 +49,7 @@ export class LoginComponent implements OnInit, OnDestroy {
       }),
 
       this.idToken$.subscribe((idToken) => {
-        console.log(idToken);
+
       })
     )
   }

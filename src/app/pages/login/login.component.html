@@ -1,15 +1,19 @@
-
-
 <div class="center-buttons">
-  <button mat-raised-button color="accent" class="login-btn" (click)="loginWithGoogle()">
-    <mat-icon>login</mat-icon>
-    Login
-  </button>
+  <img
+    mat-card-image
+    src="https://img.idesign.vn/2023/02/idesign_logogg_1.jpg"
+    alt="Google Logo"
+  >
 
-  <button mat-raised-button color="warn" class="logout-btn" (click)="logout()">
-    <mat-icon>logout</mat-icon>
-    Logout
-  </button>
+  <div class="button-group">
+    <button mat-raised-button color="accent" class="login-btn" (click)="loginWithGoogle()">
+      <mat-icon>login</mat-icon>
+      Login
+    </button>
+
+    <button mat-raised-button color="warn" class="logout-btn" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      Logout
+    </button>
+  </div>
 </div>
-
-

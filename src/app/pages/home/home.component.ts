@@ -15,7 +15,16 @@ import {
   MatCardSubtitle,
   MatCardTitle
 } from '@angular/material/card';
-import {MatButton} from '@angular/material/button';
+import {MatButton, MatIconButton} from '@angular/material/button';
+import {ProductsService} from '../../services/products/products.service';
+import {ProductModel} from '../../models/product.model';
+import {ProductState} from '../../ngrx/state/product.state';
+import * as ProductActions from '../../ngrx/actions/product.actions';
+import {FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
+import {AuthService} from '../../services/auth/auth.service';
+import {AuthState} from '../../ngrx/state/auth.state';
+import {MatFormField, MatHint, MatInput, MatLabel} from '@angular/material/input';
+import {MatIcon} from '@angular/material/icon';
 
 @Component({
   selector: 'app-home',
@@ -30,42 +39,121 @@ import {MatButton} from '@angular/material/button';
     MatCardContent,
     MatCardActions,
     MatButton,
-    MatCardImage
+    MatFormField,
+    MatFormField,
+    MatInput,
+    MatFormField,
+    MatHint,
+    ReactiveFormsModule,
+    MatLabel,
+    MatCardImage,
+    MatIcon,
+    MatIconButton,
+
+
   ],
   styleUrls: ['./home.component.scss']
 })
+
+
+
 export class HomeComponent implements OnInit, OnDestroy {
   subscriptions: Subscription[] = [];
   charactersList$!: Observable<CharacterModel[]>;
   isLoading$!: Observable<boolean>;
+  idToken$ !: Observable<string>;
+  productsList$ !: Observable<ProductModel[]>;
+  idToken: string = '';
 
   constructor(
     private router: Router,
-    private store: Store<{ character: CharacterState}>
+    private productService: ProductsService,
+    private auth: AuthService,
+    private store: Store<{
+      character: CharacterState
+      auth: AuthState,
+      product: ProductState
+    }>
   ) {
 
-    this.charactersList$ = this.store.select('character', 'characters');
-    this.isLoading$ = this.store.select('character', 'isLoading');
-    this.getCharacter();
+    // this.charactersList$ = this.store.select('character', 'characters');
+    // this.isLoading$ = this.store.select('character', 'isLoading');
+    // this.getCharacter();
+
+    this.idToken$ = this.store.select('auth', 'idToken')
+    // this.getCharacter()
+
+    this.productsList$ = this.store.select('product', 'productList');
+    // this.getAllProducts();
+
+  }
+
+
+  productForm = new FormGroup({
+    id: new FormControl(''),
+    name: new FormControl(''),
+    price: new FormControl(0),
+    description: new FormControl(''),
+    image: new FormControl('')
+  });
+
+  addProduct(){
+    if (this.productForm.valid) {
+      const newProduct: ProductModel = {
+        id: this.productForm.value.id || '',
+        name: this.productForm.value.name || '',
+        price: this.productForm.value.price || 0,
+        description: this.productForm.value.description || '',
+        image: this.productForm.value.image || ''
+      };
+      console.log(newProduct);
+      this.store.dispatch(ProductActions.createProduct({product: newProduct}));
+      this.productForm.reset();
+    }else {
+      console.error('Form is invalid');
+    }
   }
 
   ngOnInit(): void {
     this.subscriptions.push(
-      this.charactersList$.subscribe(characters => {
-        console.log(characters);
-      })
-    );
+      // this.charactersList$.subscribe(characters => {
+      //   console.log(characters);
+      // })
+
+
+    this.idToken$.subscribe((idToken:string) => {
+      if (idToken) {
+        this.idToken = idToken
+      }
+    }),
+
+
+    this.productsList$.subscribe((products: ProductModel[]) => {
+      if (products.length > 0) {
+        console.log(products);
+      } else {
+        console.log('No products found');
+      }
+    })
+  )
   }
 
   ngOnDestroy(): void {
     this.subscriptions.forEach(subscription => subscription.unsubscribe());
   }
 
-  getCharacter() {
-    this.store.dispatch(CharacterActions.loadCharacters());
-  }
 
-  navigateToDetail(id: number) {
+  // getAllProducts() {
+  //   if (this.idToken) {
+  //     this.store.dispatch(ProductActions.getAllProducts({ idToken: this.idToken }));
+  //   } else {
+  //     console.error('Missing idToken!');
+  //   }
+  //
+  // }
+
+
+  navigateToDetail(id: string) {
     this.router.navigate(['/detail', id]);
   }
 }
